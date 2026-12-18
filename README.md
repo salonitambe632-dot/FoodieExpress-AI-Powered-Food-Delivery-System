@@ -119,7 +119,7 @@ FoodieExpress-AI-Powered-Food-Delivery-System/
 │   └── css/
 │       └── style.css
 │
-├── FoodReadMe.md
+├── README.md
 ```
 
 ## Setup and Run Locally

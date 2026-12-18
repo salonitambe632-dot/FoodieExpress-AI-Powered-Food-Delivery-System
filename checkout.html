@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+        }
+
+        /* CENTER WRAPPER */
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* MAIN CARD */
+        .box {
+            width: 430px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        /* TITLE */
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            margin: 18px 0 10px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        /* ORDER ITEMS */
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+
+        /* EMPTY CART */
+        #items p {
+            opacity: 0.7;
+            text-align: center;
+        }
+
+        /* INPUT */
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 20px;
+            border-radius: 10px;
+            margin-top: 8px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="text"]:focus {
+            border: 2px solid #ee0979;
+            box-shadow: 0 0 12px rgba(238, 9, 121, 0.4);
+        }
+
+        /* TOTAL */
+        .total {
+            text-align: right;
+            font-size: 20px;
+            margin-top: 12px;
+            color: #00ffcc;
+            font-weight: bold;
+        }
+
+        /* PAYMENT SECTION */
+        .payment-option {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* PAYMENT CARD */
+        .pay-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pay-item:hover {
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* RADIO */
+        .pay-item input[type="radio"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.2);
+            accent-color: #ff4b2b;
+        }
+
+        /* ICON */
+        .pay-item img {
+            width: 22px;
+            margin-right: 10px;
+        }
+
+        /* TEXT */
+        .pay-item span {
+            font-size: 14px;
+        }
+
+        /* BUTTON */
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff6a00, #ee0979);
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(238, 9, 121, 0.4);
+        }
+
+        hr {
+            opacity: 0.2;
+            margin: 15px 0;
+        }
+
+        #msgBox {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .checkout-header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .checkout-header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        /* BUTTON ROW */
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-row button {
+            flex: 1;
+        }
+
+        /* FIXED BACK BUTTON */
+        .back-btn {
+            background: white;
+            color: #ee0979;
+
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+
+            font-weight: bold;
+            font-size: 20px;
+            cursor: pointer;
+
+            width: auto;
+            /* 🔥 important */
+            position: static;
+            /* 🔥 remove absolute */
+
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #ee0979;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .checkout-header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="msgBox"></div>
+
+    <div class="container">
+
+        <div class="box">
+            <div class="checkout-header">
+
+                <button class="back-btn" onclick="window.history.back()">
+                    ←
+                </button>
+
+                <h1>🧾 Checkout</h1>
+            </div>
+
+            <h3>Order Summary</h3>
+            <div id="items"></div>
+
+            <div class="total">
+                Total: ₹ <span id="total">0</span>
+            </div>
+
+            <hr>
+
+            <h3>Delivery Address</h3>
+            <input type="text" id="city" placeholder="Enter City">
+
+            <input type="text" id="area" placeholder="Enter Area">
+
+            <input type="text" id="pincode" placeholder="Enter Pincode" maxlength="6" inputmode="numeric"
+                oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+
+            <h3>Payment Method</h3>
+
+            <div class="payment-option">
+
+                <label class="pay-item">
+                    <input type="radio" name="payment" value="COD" checked>
+                    <img src="https://cdn-icons-png.flaticon.com/512/633/633611.png">
+                    <span>Cash on Delivery</span>
+                </label>
+
+                <label class="pay-item">
+                    <input type="radio" name="payment" value="UPI">
+                    <img src="https://cdn-icons-png.flaticon.com/512/825/825454.png">
+                    <span>UPI Payment</span>
+                </label>
+
+                <label class="pay-item">
+                    <input type="radio" name="payment" value="CARD">
+                    <img src="https://cdn-icons-png.flaticon.com/512/179/179457.png">
+                    <span>Card Payment</span>
+                </label>
+
+            </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+
+                <button type="button" onclick="placeOrder()">
+                    🚀 Place Order
+                </button>
+
+                <button type="button" onclick="window.location.href='order.html'">
+                    📦 View Details
+                </button>
+            </div>
+
+        </div>
+
+        <script>
+            function showMessage(msg, color = "#22c55e") {
+
+                let box = document.getElementById("msgBox");
+
+                box.innerText = msg;
+                box.style.background = color;
+                box.style.display = "block";
+
+                setTimeout(() => {
+                    box.style.display = "none";
+                }, 6000);
+            }
+
+            async function loadCheckout() {
+
+                let userId = localStorage.getItem("user_id");
+
+                const res = await fetch(`http://127.0.0.1:8000/cart/${userId}`);
+                const cart = await res.json();
+
+                let box = document.getElementById("items");
+                box.innerHTML = "";
+
+                let total = 0;
+
+                if (!cart || cart.length === 0 || cart.error) {
+                    box.innerHTML = "<p>Cart is empty</p>";
+                    document.getElementById("total").innerText = 0;
+                    return;
+                }
+
+                cart.forEach(item => {
+
+                    let itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+
+                    box.innerHTML += `
+            <div class="item" style="display:flex; justify-content:space-between; padding:10px;">
+                <span>${item.food_name} x ${item.quantity}</span>
+                <span>₹${itemTotal}</span>
+            </div>
+        `;
+                });
+
+                document.getElementById("total").innerText = total;
+            }
+
+            loadCheckout();
+
+
+            // 🟢 FINAL PLACE ORDER FUNCTION (FIXED)
+            async function placeOrder() {
+
+                try {
+
+                    let city = document.getElementById("city").value;
+                    let area = document.getElementById("area").value;
+                    let pincode = document.getElementById("pincode").value;
+
+                    if (
+                        city.trim() === "" ||
+                        area.trim() === "" ||
+                        pincode.trim() === ""
+                    ) {
+                        showMessage("Please fill address");
+                        return;
+                    }
+
+                    if (pincode.length !== 6) {
+                        showMessage("Pincode must be exactly 6 digits.", "red");
+                        return;
+                    }
+
+                    const paymentMethod =
+                        document.querySelector('input[name="payment"]:checked').value;
+
+                    // 🟢 1. CREATE ADDRESS
+                    const addressRes = await fetch("http://127.0.0.1:8000/address", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            user_id: parseInt(localStorage.getItem("user_id")),
+                            city: city,
+                            area: area,
+                            pincode: pincode
+                        })
+                    });
+
+                    const savedAddress = await addressRes.json();
+
+                    // 🟢 2. CREATE ORDER
+                    const orderRes = await fetch("http://127.0.0.1:8000/orders", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            user_id: parseInt(localStorage.getItem("user_id")),
+                            address_id: savedAddress.id,
+                            status: "Pending",
+                            payment_method: paymentMethod
+                        })
+                    });
+
+                    const orderData = await orderRes.json();
+
+                    if (!orderRes.ok) {
+                        throw new Error(orderData.detail || "Order creation failed");
+                    }
+
+                    // 🟢 3. CREATE PAYMENT
+                    const paymentRes = await fetch("http://127.0.0.1:8000/payment", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            order_id: orderData.id
+                        })
+                    });
+
+                    const paymentData = await paymentRes.json();
+
+                    console.log("Order:", orderData);
+                    console.log("Payment:", paymentData);
+
+                    // 🟢 4. SUCCESS UI
+                    showMessage("Order placed successfully 🎉", "#22c55e");
+
+                    setTimeout(() => {
+                        showMessage("Redirecting to orders...", "#3b82f6");
+                    }, 1500);
+
+                    setTimeout(() => {
+                        window.location.href = "order.html";
+                    }, 3000);
+
+                } catch (err) {
+                    console.log("ERROR:", err);
+                    alert(err.message);
+                }
+
+            }
+
+        </script>
+</body>
+
+</html>

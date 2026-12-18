@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Address Admin Panel</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .box {
+            background: #1f1f1f;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px 2px;
+            font-weight: bold;
+        }
+
+        .add {
+            background: #22c55e;
+            color: white;
+        }
+
+        .update {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .card {
+            background: #2a2a2a;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>📍 Address Admin Panel</h2>
+
+    <div class="container">
+
+        <!-- CREATE ADDRESS -->
+        <div class="box">
+            <h3>Add Address</h3>
+
+            <input id="user_id" placeholder="User ID">
+            <input id="city" placeholder="City">
+            <input id="area" placeholder="Area">
+            <input id="pincode" placeholder="Pincode">
+
+            <button class="add" onclick="addAddress()">Add</button>
+        </div>
+
+        <!-- LIST -->
+        <div class="box">
+            <h3>All Addresses</h3>
+            <div id="list"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "http://127.0.0.1:8000";
+
+        /* LOAD ADDRESSES */
+        async function loadAddresses() {
+
+            let res = await fetch(API + "/address");
+            let data = await res.json();
+
+            let box = document.getElementById("list");
+            box.innerHTML = "";
+
+            data.forEach(a => {
+
+                box.innerHTML += `
+        <div class="card">
+            <b>ID:</b> ${a.id}<br>
+            <b>User:</b> ${a.user_id}<br>
+            <b>City:</b> ${a.city}<br>
+            <b>Area:</b> ${a.area}<br>
+            <b>Pincode:</b> ${a.pincode}<br>
+
+            <button class="delete" onclick="deleteAddress(${a.id})">Delete</button>
+        </div>
+        `;
+            });
+        }
+
+        /* ADD ADDRESS */
+        async function addAddress() {
+
+            let body = {
+                user_id: parseInt(document.getElementById("user_id").value),
+                city: document.getElementById("city").value,
+                area: document.getElementById("area").value,
+                pincode: document.getElementById("pincode").value
+            };
+
+            await fetch(API + "/address", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+
+            loadAddresses();
+        }
+
+        /* DELETE */
+        async function deleteAddress(id) {
+
+            await fetch(API + "/address/" + id, {
+                method: "DELETE"
+            });
+
+            loadAddresses();
+        }
+
+        loadAddresses();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie Express</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: whitesmoke;
+        }
+
+        .hero-section {
+
+            height: 90vh;
+
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.65)),
+                url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+        }
+
+        .hero-section .btn:hover {
+            background: #ffb300;
+            color: black;
+            transform: translateY(-5px) scale(1.08);
+        }
+
+        .food-card {
+            background: #fff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .10);
+            border: 3px solid #111;
+            transition: .3s;
+            height: 100%;
+            max-width: 320px;
+            margin: auto;
+        }
+
+        .food-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .img-wrapper {
+            position: relative;
+        }
+
+        .food-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .food-content {
+            padding: 12px;
+        }
+
+        /* Name clean & bold */
+        .food-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ff6600;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        /* Price badge style */
+        .price {
+            background: #ffd60a;
+            color: black;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .add-btn {
+            width: 100%;
+            border: none;
+            background: #ff6600;
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .add-btn:hover {
+            background: #e65c00;
+        }
+
+        footer {
+            margin-top: 60px;
+        }
+
+        #msgBox {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box {
+            display: flex;
+            border: black;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 0 20px;
+            justify-content: center;
+        }
+
+        .search-box input {
+            width: 650px;
+            padding: 14px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .15);
+            font-size: 16px;
+            margin: auto;
+        }
+
+        .search-box input:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .20);
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 8px 25px rgba(255, 102, 0, .35);
+            transform: scale(1.02);
+        }
+
+        .restaurant-btn {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .category-container {
+            display: flex;
+            overflow-x: auto;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px 10px;
+            margin-bottom: 40px;
+            scrollbar-width: none;
+        }
+
+        .category-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-card {
+            min-width: 120px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .category-circle {
+            min-width: 140px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fff, #fff8e1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, .15),
+                inset 0 2px 10px rgba(255, 255, 255, .8);
+            transition: .35s ease;
+            border: 4px solid #ffc107;
+            flex-shrink: 0;
+        }
+
+        .category-circle:hover {
+            transform: translateY(-10px) scale(1.12);
+            box-shadow:
+                0 20px 40px rgba(255, 193, 7, .4);
+            border-color: #ff9800;
+        }
+
+        .category-circle img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 8px;
+        }
+
+        .category-circle span {
+            margin-top: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #333;
+            text-transform: capitalize;
+        }
+
+        .category-name {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .restaurant {
+            color: #444;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .location {
+            color: #777;
+            font-size: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating {
+            background: #22c55e;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .food-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        button,
+        .btn {
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effect for all buttons */
+        button:hover,
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Navbar Login button hover */
+        .btn-outline-light:hover {
+            background: white;
+            color: black !important;
+            border-color: white;
+        }
+
+        .like-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 38px;
+            height: 38px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .15);
+        }
+
+        .like-btn.liked {
+            transform: scale(1.2);
+        }
+
+        .like-btn:hover {
+            transform: scale(1.3);
+
+        }
+
+        #chatBtn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 65px;
+            height: 65px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 28px;
+            background: linear-gradient(135deg, #ff6b35, #ff914d);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+            transition: 0.3s;
+            z-index: 9999;
+        }
+
+        #chatBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #chatBox {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 450px;
+            height: 700px;
+            background: #ffffff;
+            color: #333;
+            display: none;
+            flex-direction: column;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            z-index: 9999;
+        }
+
+        #chatHeader {
+            background: linear-gradient(135deg,
+                    #ff6b35,
+                    #ff914d);
+
+            color: white;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px;
+            background: #f5f7fa;
+            scroll-behavior: smooth;
+        }
+
+        #messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #messages::-webkit-scrollbar-thumb {
+            background: #ff914d;
+            border-radius: 10px;
+        }
+
+        #inputArea {
+            display: flex;
+            padding: 12px;
+            background: white;
+            border-top: 1px solid #e5e5e5;
+            gap: 10px;
+        }
+
+        #inputArea input {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 15px;
+        }
+
+        #inputArea input:focus {
+            border-color: #ff914d;
+        }
+
+        #inputArea button {
+
+            padding: 0 22px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg,
+                    #ff6b35,
+                    #ff914d);
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        #inputArea button:hover {
+            opacity: 0.9;
+        }
+
+        .msg-row {
+            display: flex;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .msg-row.user {
+            justify-content: flex-end;
+        }
+
+        .msg-row.bot {
+            justify-content: flex-start;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+        }
+
+        .msg-bubble {
+            max-width: 75%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 15px;
+            line-height: 1.7;
+            word-wrap: break-word;
+        }
+
+        .user .msg-bubble {
+            background: linear-gradient(135deg,
+                    #ff6b35,
+                    #ff914d);
+            color: white;
+        }
+
+        .time {
+            margin-top: 8px;
+            font-size: 11px;
+            color: #bdbdbd;
+            text-align: right;
+        }
+
+        #typing .msg-bubble {
+            color: #888;
+            font-style: italic;
+        }
+
+        .bot .msg-bubble {
+            background: white;
+            color: #333;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="msgBox"></div>
+
+    <div class="d-flex justify-content-end p-3">
+
+        <button class="btn btn-danger" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- Dynamic Foods -->
+
+    <div class="container py-5" id="foodsSection">
+
+        <h2 class="text-center fw-bold mb-4">
+            What's in your mind?
+        </h2>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+            <input type="text" id="searchBox" placeholder="🔍 Search Food..." onkeyup="searchFood()">
+
+            <button class="restaurant-btn" onclick="window.location.href='restaurant.html'">
+                🍽️ View Restaurants
+            </button>
+        </div>
+
+        <!-- Categories -->
+        <div id="categories" class="d-flex flex-wrap justify-content-center gap-4 mb-5">
+
+        </div>
+
+        <!-- Foods -->
+        <h2 class="text-center fw-bold mt-4 mb-4">
+            Foods
+        </h2>
+
+        <div class="row g-4" id="foodContainer">
+
+        </div>
+
+    </div>
+    <!-- Chat Button -->
+    <button id="chatBtn" onclick="toggleChat()">🤖</button>
+
+    <!-- Chat Box -->
+    <div id="chatBox">
+
+        <div id="chatHeader">
+            🤖 AI Food Assistant
+        </div>
+
+        <div id="messages"></div>
+
+        <div id="inputArea">
+            <input type="text" id="userInput" placeholder="Ask about foods, restaurants, orders...">
+
+            <button onclick="sendMsg()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer class="bg-dark text-white text-center p-3">
+
+        © 2026 Foodie Express | All Rights Reserved
+
+    </footer>
+
+    <script>
+
+
+        function showMessage(message) {
+
+            const box = document.getElementById("msgBox");
+
+            box.innerText = message;
+            box.style.display = "block";
+
+            setTimeout(() => {
+                box.style.display = "none";
+            }, 60000);
+        }
+
+        function scrollDown() {
+            document.getElementById("foodsSection").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        async function loadFoods() {
+            try {
+                const res = await fetch("http://127.0.0.1:8000/food");
+                const foods = await res.json();
+                const container = document.getElementById("foodContainer");
+                container.innerHTML = "";
+
+                foods.forEach(food => {
+                    container.innerHTML += `
+                <div class="col-md-4">
+                    <div class="card food-card">
+                        <div class="img-wrapper">
+                            <img src="${food.image_url}" class="food-img">
+                            <span class="like-btn" onclick="toggleLike(this, ${food.id})">🤍</span>
+                        </div>
+
+                        <div class="food-content">
+
+                            <h3 class="food-name">${food.name}</h3>
+                            <p class="restaurant">
+                                🍽️ ${food.restaurant_name}
+                            </p>
+                            <p class="location">
+                                📍 ${food.location}
+                            </p>
+                            <div class="food-footer">
+                                <div class="rating">
+                                    ⭐ ${food.rating}
+                                </div>
+
+                            <div class="price">
+                                ₹${food.price}
+                            </div>
+
+                        </div>
+                        <button class="add-btn"
+                                onclick="addToCart(${food.id},${food.restaurant_id})">
+                            Add +
+                        </button>
+                    </div>
+                </div>
+            </div>
+            `;
+                });
+
+            } catch (error) {
+                console.log(error);
+                showMessage("Cannot Load Foods");
+            }
+        }
+
+        async function addToCart(foodId, restaurantId) {
+
+            const userId = localStorage.getItem("user_id");
+
+            if (!userId) {
+                showMessage("Please Login First");
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+                const response = await fetch("http://127.0.0.1:8000/cart", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        user_id: parseInt(userId),
+                        food_id: foodId,
+                        quantity: 1
+                    })
+                }
+
+                );
+                const data = await response.json();
+
+                console.log("CART RESPONSE:", data);
+
+                if (response.ok) {
+
+                    window.location.href =
+                        `menu.html?rid=${restaurantId}`;
+                } else {
+                    showMessage(data.detail || data.error || "Cart Failed");
+                }
+
+            } catch (err) {
+                console.log(err);
+                showMessage("Failed To Add Cart");
+            }
+        }
+
+
+        async function searchFood() {
+
+            const foodName =
+                document.getElementById("searchBox").value;
+
+            if (foodName.trim() === "") {
+                loadFoods();
+                return;
+            }
+
+            const res = await fetch(
+                `http://127.0.0.1:8000/food/search/${foodName}`
+            );
+
+            const foods = await res.json();
+
+            const container =
+                document.getElementById("foodContainer");
+
+            container.innerHTML = "";
+
+            foods.forEach(food => {
+
+                container.innerHTML += `
+                <div class="col-md-4">
+                    <div class="img-wrapper">
+                            <img src="${food.image_url}" class="food-img">
+                            <span class="like-btn" onclick="toggleLike(this, ${food.id})">🤍</span>
+                        </div>
+
+                        <div class="food-content">
+
+                            <h3 class="food-name">${food.name}</h3>
+                            <p class="restaurant">
+                                🍽️ ${food.restaurant_name}
+                            </p>
+                            <p class="location">
+                                📍 ${food.location}
+                            </p>
+                            <div class="food-footer">
+                                <div class="rating">
+                                    ⭐ ${food.rating}
+                                </div>
+
+                            <div class="price">
+                                ₹${food.price}
+                            </div>
+
+                        </div>
+                        <button class="add-btn"
+                                onclick="addToCart(${food.id}, ${food.restaurant_id})">
+                            Add +
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+             `;
+            });
+        }
+        function toggleLike(el, id) {
+
+            let saved = localStorage.getItem("like_" + id);
+
+            if (saved === "true") {
+                el.innerHTML = "🤍";
+                el.classList.remove("liked");
+                localStorage.setItem("like_" + id, "false");
+            } else {
+                el.innerHTML = "❤️";
+                el.classList.add("liked");
+                localStorage.setItem("like_" + id, "true");
+            }
+        }
+
+        async function loadCategories() {
+
+            const res = await fetch("http://127.0.0.1:8000/categories");
+            let categories = await res.json();
+            categories = [...new Set(categories)];
+            const box = document.getElementById("categories");
+
+            box.innerHTML = "";
+
+            categories.forEach(cat => {
+
+                box.innerHTML += `
+                    <div class="category-circle"
+                        onclick="loadCategory('${cat}')">
+                        <span>${cat}</span>
+                    </div>
+                `;
+            });
+        }
+
+        async function loadCategory(category) {
+
+            const res = await fetch(
+                `http://127.0.0.1:8000/food/filter/category/${category}`
+            );
+
+            const foods = await res.json();
+
+            const container = document.getElementById("foodContainer");
+
+            container.innerHTML = "";
+
+            foods.forEach(food => {
+
+                container.innerHTML += `
+                <div class="col-md-4">
+                    <div class="card food-card">
+
+                        <div class="img-wrapper">
+                            <img src="${food.image_url}" class="food-img">
+                            <span class="like-btn" onclick="toggleLike(this, ${food.id})">🤍</span>
+                        </div>
+
+                        <div class="food-content">
+
+                            <h3 class="food-name">${food.name}</h3>
+                            <p class="restaurant">
+                                🍽️ ${food.restaurant_name}
+                            </p>
+                            <p class="location">
+                                📍 ${food.location}
+                            </p>
+                            <div class="food-footer">
+                                <div class="rating">
+                                    ⭐ ${food.rating}
+                                </div>
+
+                            <div class="price">
+                                ₹${food.price}
+                            </div>
+
+                        </div>
+                        <button class="add-btn"
+                                onclick="addToCart(${food.id}, ${food.restaurant_id})">
+                            Add +
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            `;
+            });
+        }
+        window.onload = function () {
+
+            loadFoods();
+            loadCategories();
+            loadChat();
+            let userId = localStorage.getItem("user_id");
+            let key = "chat_history_" + userId;
+
+            let chats = JSON.parse(sessionStorage.getItem(key)) || [];
+
+            if (chats.length === 0) {
+                addMsg(
+                    "Bot",
+                    "👋 Hi! I'm your AI Food Assistant.\nHow can I help you?"
+                );
+            }
+
+            document.getElementById("userInput").addEventListener("keypress", function (e) {
+
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    sendMsg();
+                }
+
+            });
+
+        };
+
+        function toggleChat() {
+
+            let box = document.getElementById("chatBox");
+
+            box.style.display =
+                box.style.display === "flex"
+                    ? "none"
+                    : "flex";
+
+        }
+
+        function quickMsg(text) {
+
+            document.getElementById("userInput").value = text;
+            
+            e.preventDefault()
+            sendMsg();
+
+        }
+
+        async function sendMsg() {
+
+            let input = document.getElementById("userInput");
+
+            let msg = input.value.trim();
+
+            if (!msg) return;
+
+            addMsg("You", msg);
+
+            input.value = "";
+
+            // Typing Message
+            let typing = document.createElement("div");
+            typing.id = "typing";
+
+            typing.innerHTML = `
+        <div class="msg-row bot">
+            <div class="avatar">🤖</div>
+            <div class="msg-bubble">
+                ⏳ Typing...
+            </div>
+        </div>
+    `;
+
+            document.getElementById("messages").appendChild(typing);
+
+            messages.scrollTop = messages.scrollHeight;
+
+            let res = await fetch(
+                "http://127.0.0.1:8000/chat",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: msg,
+                        user_id: parseInt(localStorage.getItem("user_id"))
+                    })
+                }
+            );
+
+            let data = await res.json();
+
+            console.log(data);
+
+            if (typing) {
+                typing.remove();
+            }
+
+            let botText = data.reply;
+
+            if (data.data && data.data.length > 0) {
+
+                // my_orders response
+                if (data.data[0].items) {
+
+                    data.data.forEach(order => {
+
+                        botText += "<br><br>";
+                        botText += `🆔 Order ID : ${order.order_id}<br>`;
+                        botText += `🚚 Status : ${order.status}<br>`;
+
+                        order.items.forEach(item => {
+                            botText += `🍔 Food : ${item.food_name}<br>`;
+                            botText += `📦 Quantity : ${item.quantity}<br>`;
+
+                        });
+                        botText += `🧾 Total : ₹${order.total}<br>`;
+                    });
+
+                }
+
+                // All other responses
+                else {
+
+                    data.data.forEach(item => {
+
+                        botText += "<br><br>";
+
+                        if (item.order_id)
+                            botText += `🆔 Order ID : ${item.order_id}<br>`;
+
+                        if (item.food_name)
+                            botText += `🍔 Food : ${item.food_name}<br>`;
+
+                        if (item.quantity)
+                            botText += `📦 Quantity : ${item.quantity}<br>`;
+
+                        if (item.price)
+                            botText += `💰 Price : ₹${item.price}<br>`;
+
+                        if (item.total)
+                            botText += `🧾 Total : ₹${item.total}<br>`;
+
+                        if (item.address)
+                            botText += `📍 Address : ${item.address}<br>`;
+
+                        if (item.status)
+                            botText += `🚚 Status : ${item.status}<br>`;
+
+                    });
+
+                }
+
+            }
+
+            addMsg("Bot", botText);
+        }
+
+        function addMsg(sender, text, saveChat = true) {
+
+            let div = document.createElement("div");
+
+            let time = new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+            if (sender === "You") {
+
+                div.innerHTML = `
+
+                <div class="msg-row user" >
+
+                    <div class="msg-bubble">
+
+                        ${text.replace(/\n/g, "<br>")}
+
+                        <div class="time">${time}</div>
+
+                    </div>
+
+                    <div class="avatar">👤</div>
+
+                </div >
+
+                `;
+
+            } else {
+
+                div.innerHTML = `
+
+                <div class="msg-row bot" >
+
+                    <div class="avatar">🤖</div>
+
+                    <div class="msg-bubble">
+
+                        ${text.replace(/\n/g, "<br>")}
+
+                        <div class="time">${time}</div>
+
+                    </div>
+
+                </div>
+
+                `;
+
+            }
+
+            document.getElementById("messages").appendChild(div);
+            document.getElementById("messages").scrollTop =
+                document.getElementById("messages").scrollHeight;
+
+            if (saveChat) {
+
+                let userId = localStorage.getItem("user_id");
+                let key = "chat_history_" + userId;
+
+                let chats = JSON.parse(sessionStorage.getItem(key)) || [];
+
+                chats.push({
+                    sender: sender,
+                    text: text
+                });
+
+                sessionStorage.setItem(key, JSON.stringify(chats));
+
+            }
+        }
+
+        function loadChat() {
+
+            let userId = localStorage.getItem("user_id");
+            let key = "chat_history_" + userId;
+
+            let chats = JSON.parse(sessionStorage.getItem(key)) || [];
+
+            chats.forEach(chat => {
+                addMsg(chat.sender, chat.text, false);
+            });
+
+        }
+
+
+        function logout() {
+
+            let userId = localStorage.getItem("user_id");
+
+            if (userId) {
+                localStorage.removeItem("cartCount_" + userId);
+            }
+            if (userId) {
+                sessionStorage.removeItem("chat_history_" + userId);
+            }
+
+            localStorage.removeItem("user_id");
+
+            showMessage("Logged Out Successfully ✅");
+
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

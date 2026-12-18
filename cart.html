@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart | Foodie Express</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* 🌆 BACKGROUND */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial;
+            color: white;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75)),
+                url("https://images.unsplash.com/photo-1550547660-d9450f859349");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(0, 0, 0, 0.7) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #ff9800;
+        }
+
+        /* TITLE */
+        h3 {
+            color: #ffcc70;
+        }
+
+        .back-btn {
+            background: #ff9800;
+            color: white;
+
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+
+            font-weight: bold;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn:hover {
+            background: #ff9800;
+            color: white;
+
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* CART CARD */
+        .cart-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+
+            transition: 0.3s;
+        }
+
+        .cart-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* IMAGE */
+        .cart-card img {
+            width: 75px;
+            height: 75px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid #ff9800;
+        }
+
+        /* INFO */
+        .cart-info {
+            flex: 1;
+            margin-left: 15px;
+        }
+
+        .cart-info h5 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        /* PRICE */
+        .price {
+            color: #00e676;
+            font-weight: bold;
+        }
+
+        /* QTY CLEAN */
+        .qty-box {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 12px;
+
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+
+            font-size: 14px;
+        }
+
+        /* REMOVE BUTTON */
+        .remove-btn {
+            background: #ff4d4d;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: #ff1a1a;
+        }
+
+        /* TOTAL BOX */
+        .total-box {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: right;
+            font-size: 20px;
+            border: 1px solid #ff9800;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            background: #ff9800;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: #e68900;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .remove-btn {
+            background: #ff4d4d;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #d60000;
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(255, 0, 0, 0.45);
+        }
+
+        #msgBox {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="msgBox"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <button class="back-btn" onclick="window.history.back()">
+                back
+            </button>
+        </div>
+        <a class="navbar-brand fw-bold">🍔 My Cart</a>
+        </div>
+        <button class="back-btn ms-2" onclick="window.location.href='home.html'">
+            <i class="fa fa-home"></i> Home
+        </button>
+    </nav>
+
+    <div class="container mt-4">
+
+        <h3>Your Cart Items</h3>
+
+        <div id="cartContainer"></div>
+
+        <div class="total-box">
+            Total: ₹ <span id="totalPrice">0</span>
+
+            <button class="checkout-btn" onclick="goToCheckout()">
+                Checkout
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+
+        function showMessage(message) {
+
+            const box = document.getElementById("msgBox");
+
+            box.innerText = message;
+            box.style.display = "block";
+
+            setTimeout(() => {
+                box.style.display = "none";
+            }, 2000);
+        }
+
+        async function loadCart() {
+
+            const userId = localStorage.getItem("user_id");
+
+            if (!userId) {
+                showMessage("Please Login First");
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1000);
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    `http://127.0.0.1:8000/cart/${userId}`
+                );
+
+                const data = await response.json();
+
+                console.log("CART:", data);
+
+                const container = document.getElementById("cartContainer");
+                container.innerHTML = "";
+
+                let total = 0;
+
+                if (!data || data.length === 0) {
+                    container.innerHTML = "<h5>No items in cart</h5>";
+                    return;
+                }
+
+                data.forEach(item => {
+
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+
+                    container.innerHTML += `
+                <div class="cart-card">
+
+                    <img src="${item.image_url}" />
+
+                    <div class="cart-info">
+                        <h5>${item.food_name}</h5>
+                        <p class="price">₹${item.price}</p>
+                    </div>
+
+                    <div class="qty-box">
+                        Qty: ${item.quantity}
+                    </div>
+
+                    <div class="fw-bold text-warning">
+                        ₹${itemTotal}
+                    </div>
+
+                    <button class="remove-btn"
+                        onclick="removeItem(${item.cart_id})">
+                        X
+                    </button>
+
+                </div>
+            `;
+                });
+
+                document.getElementById("totalPrice").innerText = total;
+
+            }
+            catch (error) {
+                console.log(error);
+                showMessage("Cannot load cart");
+            }
+        }
+
+        /* REMOVE ITEM */
+        async function removeItem(id) {
+
+            try {
+                const response = await fetch(
+                    `http://127.0.0.1:8000/cart/${id}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (response.ok) {
+                    showMessage("Item Removed 🗑️");
+                }
+
+                loadCart();
+
+
+            } catch (error) {
+                console.log(error);
+                showMessage("Failed To Remove Item");
+            }
+        }
+        function goToCheckout() {
+            window.location.href = "checkout.html";
+        }
+        loadCart();
+
+    </script>
+
+</body>
+
+</html>

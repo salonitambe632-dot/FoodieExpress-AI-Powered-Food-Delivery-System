@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Admin</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .add {
+            background: #22c55e;
+            color: white;
+        }
+
+        .del {
+            background: #ef4444;
+            color: white;
+        }
+
+        .item {
+            background: #2a2a2a;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>👤 User Admin Panel</h2>
+
+    <div class="container">
+
+        <!-- ADD USER -->
+        <div class="box">
+            <h3>Add User</h3>
+
+            <input id="name" placeholder="Name">
+            <input id="email" placeholder="Email">
+            <input id="password" placeholder="Password">
+
+            <button class="add" onclick="addUser()">Add User</button>
+        </div>
+
+        <!-- USER LIST -->
+        <div class="box">
+            <h3>User List</h3>
+            <div id="list"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "http://127.0.0.1:8000";
+
+        // ================= ADD USER =================
+        async function addUser() {
+
+            await fetch(API + "/users", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: document.getElementById("name").value,
+                    email: document.getElementById("email").value,
+                    password: document.getElementById("password").value
+                })
+            });
+
+            loadUsers();
+        }
+
+        // ================= LOAD USERS =================
+        async function loadUsers() {
+
+            let res = await fetch(API + "/users");
+            let data = await res.json();
+
+            document.getElementById("list").innerHTML =
+                data.map(u => `
+        <div class="item">
+            <b>${u.name}</b><br>
+            📧 ${u.email}<br>
+
+            <button class="del" onclick="deleteUser(${u.id})">
+                Delete
+            </button>
+        </div>
+    `).join("");
+        }
+
+        // ================= DELETE USER =================
+        async function deleteUser(id) {
+
+            await fetch(API + "/user/" + id, {
+                method: "DELETE"
+            });
+
+            loadUsers();
+        }
+
+        // INIT
+        loadUsers();
+
+    </script>
+
+</body>
+
+</html>

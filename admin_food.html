@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Food Admin</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .add {
+            background: #22c55e;
+            color: white;
+        }
+
+        .del {
+            background: #ef4444;
+            color: white;
+        }
+
+        .upd {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .item {
+            background: #2a2a2a;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🍔 Food Admin Panel</h2>
+
+    <div class="container">
+
+        <!-- ADD FOOD -->
+        <div class="box">
+            <h3>Add Food (Swagger Style)</h3>
+
+            <input id="name" placeholder="Food Name">
+            <input id="price" placeholder="Price">
+            <input id="rid" placeholder="Restaurant ID">
+            <input id="category" placeholder="Category">
+            <input id="image" placeholder="Image URL">
+
+            <button class="add" onclick="addFood()">Add Food</button>
+        </div>
+
+        <!-- FOOD LIST -->
+        <div class="box">
+            <h3>Food List</h3>
+            <div id="list"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "http://127.0.0.1:8000";
+
+        // ================= ADD FOOD =================
+        async function addFood() {
+
+            await fetch(API + "/food", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: document.getElementById("name").value,
+                    price: parseFloat(document.getElementById("price").value),
+                    restaurant_id: parseInt(document.getElementById("rid").value),
+                    category: document.getElementById("category").value,
+                    image_url: document.getElementById("image").value
+                })
+            });
+
+            loadFoods();
+        }
+
+        // ================= LOAD FOOD =================
+        async function loadFoods() {
+
+            let res = await fetch(API + "/food");
+            let data = await res.json();
+
+            document.getElementById("list").innerHTML =
+                data.map(f => `
+        <div class="item">
+            <b>${f.name}</b><br>
+            ₹${f.price}<br>
+            Category: ${f.category}<br>
+
+            <button class="del" onclick="deleteFood(${f.id})">
+                Delete
+            </button>
+        </div>
+    `).join("");
+        }
+
+        // ================= DELETE FOOD =================
+        async function deleteFood(id) {
+
+            await fetch(API + "/food/" + id, {
+                method: "DELETE"
+            });
+
+            loadFoods();
+        }
+
+        // INIT
+        loadFoods();
+
+    </script>
+
+</body>
+
+</html>

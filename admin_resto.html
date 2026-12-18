@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Admin</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .add {
+            background: #22c55e;
+            color: white;
+        }
+
+        .del {
+            background: #ef4444;
+            color: white;
+        }
+
+        .item {
+            background: #2a2a2a;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🍽 Restaurant Admin Panel</h2>
+
+    <div class="container">
+
+        <!-- ADD RESTAURANT -->
+        <div class="box">
+            <h3>Add Restaurant (Swagger Style)</h3>
+
+            <input id="name" placeholder="Name">
+            <input id="location" placeholder="Location">
+            <input id="rating" placeholder="Rating">
+            <input id="image" placeholder="Image URL">
+
+            <button class="add" onclick="addRestaurant()">Add</button>
+        </div>
+
+        <!-- VIEW RESTAURANTS -->
+        <div class="box">
+            <h3>Restaurants List</h3>
+            <div id="list"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "http://127.0.0.1:8000";
+
+        // ================= ADD RESTAURANT =================
+        async function addRestaurant() {
+
+            await fetch(API + "/restaurants", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: document.getElementById("name").value,
+                    location: document.getElementById("location").value,
+                    rating: parseFloat(document.getElementById("rating").value),
+                    image_url: document.getElementById("image").value
+                })
+            });
+
+            loadRestaurants();
+        }
+
+        // ================= LOAD RESTAURANTS =================
+        async function loadRestaurants() {
+
+            let res = await fetch(API + "/restaurants");
+            let data = await res.json();
+
+            document.getElementById("list").innerHTML =
+                data.map(r => `
+        <div class="item">
+            <b>${r.name}</b><br>
+            📍 ${r.location}<br>
+            ⭐ ${r.rating}<br>
+
+            <button class="del" onclick="deleteRestaurant(${r.id})">
+                Delete
+            </button>
+        </div>
+    `).join("");
+        }
+
+        // ================= DELETE =================
+        async function deleteRestaurant(id) {
+
+            await fetch(API + "/restaurants/" + id, {
+                method: "DELETE"
+            });
+
+            loadRestaurants();
+        }
+
+        // INIT
+        loadRestaurants();
+
+    </script>
+
+</body>
+
+</html>

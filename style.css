@@ -1,0 +1,45 @@
+body{
+    background-color:#f8f9fa;
+}
+
+.hero-section{
+    height:90vh;
+
+    background-image:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+}
+
+.hero-section h1{
+    font-size:4rem;
+    font-weight:bold;
+}
+
+.hero-section p{
+    font-size:1.3rem;
+}
+
+.food-card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    transition:0.4s;
+}
+
+.food-card:hover{
+    transform:translateY(-10px);
+}

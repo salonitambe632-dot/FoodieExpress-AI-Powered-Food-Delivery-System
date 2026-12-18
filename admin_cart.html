@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cart Admin Panel</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .add {
+            background: #22c55e;
+            color: white;
+        }
+
+        .del {
+            background: #ef4444;
+            color: white;
+        }
+
+        .upd {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .item {
+            background: #2a2a2a;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🛒 Cart Admin Panel</h2>
+
+    <div class="container">
+
+        <!-- ADD TO CART -->
+        <div class="box">
+            <h3>Add to Cart</h3>
+
+            <input id="uid" placeholder="User ID">
+            <input id="fid" placeholder="Food ID">
+            <input id="qty" placeholder="Quantity">
+
+            <button class="add" onclick="addCart()">Add</button>
+        </div>
+
+        <!-- VIEW CART -->
+        <div class="box">
+            <h3>User Cart Viewer</h3>
+
+            <input id="viewUid" placeholder="Enter User ID">
+            <button class="upd" onclick="loadCart()">View Cart</button>
+
+            <div id="list"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "http://127.0.0.1:8000";
+
+        // ================= ADD TO CART =================
+        async function addCart() {
+
+            await fetch(API + "/cart", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    user_id: parseInt(document.getElementById("uid").value),
+                    food_id: parseInt(document.getElementById("fid").value),
+                    quantity: parseInt(document.getElementById("qty").value)
+                })
+            });
+
+            alert("Added to cart!");
+        }
+
+        // ================= LOAD CART =================
+        async function loadCart() {
+
+            let uid = document.getElementById("viewUid").value;
+
+            let res = await fetch(API + "/cart/" + uid);
+            let data = await res.json();
+
+            document.getElementById("list").innerHTML =
+                data.map(c => `
+        <div class="item">
+            <b>${c.food_name}</b><br>
+            ₹${c.price}<br>
+            Qty: ${c.quantity}<br>
+
+            <button class="del" onclick="deleteCart(${c.cart_id})">
+                Delete
+            </button>
+        </div>
+    `).join("");
+        }
+
+        // ================= DELETE CART =================
+        async function deleteCart(id) {
+
+            await fetch(API + "/cart/" + id, {
+                method: "DELETE"
+            });
+
+            loadCart();
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Menu</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background:
+                linear-gradient(rgba(0, 0, 0, .75), rgba(0, 0, 0, .75)),
+                url("https://plus.unsplash.com/premium_photo-1673108852141-e8c3c22a4a22?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .hero p {
+            color: #fbbf24;
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        /* TOP BAR */
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .back-btn {
+            border: none;
+            cursor: pointer;
+
+            background: #2563eb;
+            color: white;
+
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #1e40af;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .cart-box {
+
+            background: white;
+            width: 55px;
+            height: 55px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            cursor: pointer;
+
+            font-size: 22px;
+            color: #111827;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+        }
+
+        .cart-box:hover {
+            transform: scale(1.08);
+        }
+
+        .cart-count {
+
+            position: absolute;
+            top: -6px;
+            right: -6px;
+
+            width: 22px;
+            height: 22px;
+
+            border-radius: 50%;
+
+            background: red;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            display: inline-block;
+            background: #facc15;
+            color: black;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 800;
+            margin: 30px 0 20px 8%;
+        }
+
+        /* SEARCH */
+
+        .search-section {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-wrapper {
+
+            width: 60%;
+
+            background: white;
+
+            display: flex;
+            align-items: center;
+
+            border-radius: 30px;
+
+            padding: 0 18px;
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, .08);
+            transition: all 0.3s ease;
+        }
+
+        .search-wrapper i {
+            color: #6b7280;
+        }
+
+        .search-wrapper input {
+
+            width: 100%;
+            border: none;
+            outline: none;
+
+            padding: 15px;
+
+            font-size: 15px;
+        }
+
+        .search-wrapper:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* GRID */
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+            justify-items: center;
+        }
+
+        /* CARD */
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            min-height: 240px;
+            display: flex;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 18px;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.18);
+            transition: 0.3s;
+        }
+
+        .card img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+        }
+
+        .card-body {
+            padding: 15px;
+            flex: 1;
+
+        }
+
+        .card-body h3 {
+
+            color: white;
+
+            margin-bottom: 10px;
+        }
+
+        .card button:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+
+        .category {
+
+            display: inline-block;
+
+            background: rgba(255, 255, 255, 0.2);
+
+            color: white;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .price {
+
+            margin-top: 10px;
+
+            font-size: 24px;
+            font-weight: bold;
+
+            color: white;
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .qty-box button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+        }
+
+
+        .btn {
+            width: 180px;
+            height: 45px;
+
+            margin-top: 15px;
+
+            border: none;
+            border-radius: 25px;
+
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+        }
+
+        .food-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+
+            margin-bottom: 8px;
+        }
+
+        /* EMPTY */
+
+        .empty {
+            text-align: center;
+            font-size: 18px;
+            color: #6b7280;
+            grid-column: 1/-1;
+        }
+
+        #msgBox {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            animation: slide 0.3s ease;
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .search-wrapper {
+                width: 90%;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="msgBox"></div>
+
+    <div style="padding:20px 30px;">
+
+        <button class="back-btn" onclick="window.location.href='home.html'">
+            <i class="fa fa-home"></i>
+        </button>
+    </div>
+
+    <div class="hero">
+
+        <h1>🍔 Delicious Food Menu</h1>
+
+        <p>Choose your favourite meal and add it to cart</p>
+
+    </div>
+
+    <!-- TOP -->
+
+    <div class="top-bar">
+
+        <button class="back-btn" onclick="window.location.href='restaurant.html'">
+
+            <i class="fa fa-arrow-left"></i>
+            Back
+        </button>
+
+        <div class="cart-box" onclick="window.location.href='cart.html'">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCount" class="cart-count">0</span>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-section">
+
+        <div class="search-wrapper">
+
+            <i class="fa fa-search"></i>
+
+            <input type="text" id="search" placeholder="Search food..." onkeyup="searchFood()">
+
+        </div>
+
+    </div>
+    <div class="section-title">
+        MAIN COURSE
+    </div>
+
+    <!-- MENU -->
+
+    <div class="container" id="foodList">
+
+    </div>
+
+    <script>
+
+        function getRestaurantId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get("rid");
+        }
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const rid =
+            params.get("rid");
+
+        let foods = [];
+        let quantities = {};
+
+        function increaseQty(id) {
+            if (!quantities[id]) quantities[id] = 1;
+            quantities[id]++;
+
+            document.getElementById(`qty-${id}`).innerText = quantities[id];
+        }
+
+        function decreaseQty(id) {
+            if (!quantities[id]) quantities[id] = 1;
+
+            if (quantities[id] > 1) {
+                quantities[id]--;
+                document.getElementById(`qty-${id}`).innerText = quantities[id];
+            }
+        }
+
+        function showMessage(msg, color = "#22c55e") {
+
+            let box = document.getElementById("msgBox");
+
+            box.innerText = msg;
+            box.style.background = color;
+            box.style.display = "block";
+
+            setTimeout(() => {
+                box.style.display = "none";
+            }, 60000);
+        }
+
+        /* LOAD FOODS */
+
+        async function loadFoods() {
+
+            console.log("RID =", rid);
+            let res =
+                await fetch(
+                    `http://127.0.0.1:8000/restaurants/${rid}/food`
+                );
+
+            let data =
+                await res.json();
+
+            foods = data;
+
+            render(data);
+        }
+
+        /* RENDER */
+
+        function render(data) {
+
+            let box = document.getElementById("foodList");
+
+            box.innerHTML = "";
+
+            if (data.length === 0) {
+                box.innerHTML = `<div class="empty">No Foods Available</div>`;
+                return;
+            }
+
+            data.forEach(food => {
+
+                box.innerHTML += `
+
+        <div class="card">
+
+            <img src="${food.image_url}" alt="food">
+
+            <div class="card-body">
+
+                <h3 class="food-name">${food.name}</h3>
+
+                <div class="category">${food.category}</div>
+
+                <div class="price">₹${food.price}</div>
+
+                <div style="margin-top:10px; display:flex; align-items:center; gap:10px;">
+
+                    <button onclick="decreaseQty(${food.id})"
+                        style="width:30px;height:30px;border-radius:50%;border:none;background:#ef4444;color:white;">
+                        -
+                    </button>
+
+                    <span id="qty-${food.id}">${quantities[food.id] || 1}</span>
+
+                    <button onclick="increaseQty(${food.id})"
+                        style="width:30px;height:30px;border-radius:50%;border:none;background:#22c55e;color:white;">
+                        +
+                    </button>
+
+                </div>
+
+                <button class="btn" onclick="addToCart(${food.id})">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                &nbsp; Add To Cart
+
+            </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+            });
+
+        }
+        /* SEARCH */
+
+        function searchFood() {
+
+            let keyword =
+                document.getElementById(
+                    "search"
+                ).value.toLowerCase();
+
+            let filtered =
+                foods.filter(food =>
+
+                    food.name
+                        .toLowerCase()
+                        .includes(keyword)
+
+                );
+
+            render(filtered);
+        }
+
+        /* CART */
+
+        async function addToCart(id) {
+
+            let userId = localStorage.getItem("user_id");
+            let qty = quantities[id] || 1;
+
+            const res = await fetch("http://127.0.0.1:8000/cart", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    user_id: parseInt(userId),
+                    food_id: id,
+                    quantity: qty
+                })
+            });
+
+            if (res.ok) {
+
+                showMessage("Added to Cart ✅");
+
+                let userId = localStorage.getItem("user_id");
+
+                updateCartCount();
+
+            } else {
+
+                showMessage("Failed ❌", "red");
+            }
+            quantities[id] = 1;
+        }
+
+        /* COUNT */
+
+        async function updateCartCount() {
+
+            let userId = localStorage.getItem("user_id");
+
+            if (!userId) return;
+
+            const res = await fetch(
+                `http://127.0.0.1:8000/cart/${userId}`
+            );
+
+            const data = await res.json();
+
+            let count = 0;
+
+            data.forEach(item => {
+                count += item.quantity;
+            });
+
+            document.getElementById("cartCount").innerText = count;
+        }
+        loadFoods();
+        updateCartCount();
+
+    </script>
+
+</body>
+
+</html>

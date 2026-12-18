@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Foodie Express</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.55)),
+                url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            width: 430px;
+
+            backdrop-filter: blur(15px);
+
+            background: rgba(255, 255, 255, 0.15);
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            border-radius: 25px;
+
+            padding: 35px;
+
+            color: white;
+
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #f1f1f1;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border: 2px solid orange;
+        }
+
+        .login-btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+
+            background: linear-gradient(45deg,
+                    #ff9800,
+                    #ff5722);
+
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .register-link a {
+            color: #ffd54f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        #msgBox {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="msgBox"></div>
+
+    <div class="login-card">
+
+        <div class="logo">
+            🍔 Foodie Express
+        </div>
+
+        <p class="subtitle">
+            Welcome Back
+        </p>
+
+        <form id="loginForm">
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Email Address
+                </label>
+
+                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Password
+                </label>
+
+                <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="register.html">
+                Register
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+
+        function showMessage(message) {
+
+            const box = document.getElementById("msgBox");
+
+            box.innerText = message;
+            box.style.display = "block";
+
+            setTimeout(() => {
+                box.style.display = "none";
+            }, 2000);
+        }
+
+        document.getElementById("loginForm").addEventListener(
+            "submit",
+            async function (e) {
+
+                e.preventDefault();
+
+                const email =
+                    document.getElementById("email").value;
+
+                const password =
+                    document.getElementById("password").value;
+
+                try {
+
+                    const response = await fetch(
+                        "http://127.0.0.1:8000/login",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                email: email,
+                                password: password
+                            })
+                        }
+                    );
+
+                    const data =
+                        await response.json();
+
+                    if (response.ok) {
+
+                        showMessage("Login Successful ✅");
+
+                        localStorage.setItem(
+                            "user_id",
+                            data.user_id
+                        );
+
+                        let key = "cartCount_" + data.user_id;
+
+                        if (!localStorage.getItem(key)) {
+                            localStorage.setItem(key, 0);
+                        }
+
+                        window.location.href =
+                            "home.html";
+                    }
+                    else {
+
+                        alert(
+                            data.error ||
+                            "Login Failed ❌"
+                        );
+                    }
+
+                }
+                catch (error) {
+
+                    console.log(error);
+
+                    showMessage(
+                        "Cannot connect to FastAPI Server"
+                    );
+                }
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

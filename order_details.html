@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, .75), rgba(0, 0, 0, .75)),
+                url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(12px);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px 0;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #2563eb;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(15px);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            color: #fbbf24;
+        }
+
+        .info {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .food-item {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .tracking {
+            padding: 15px;
+            border-left: 5px solid #22c55e;
+            background: rgba(34, 197, 94, .15);
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .route-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px 0;
+        }
+
+        .point {
+            text-align: center;
+        }
+
+        .point p {
+            margin-top: 8px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .icon {
+            font-size: 40px;
+        }
+
+        .route-line {
+            position: relative;
+            width: 350px;
+            height: 5px;
+            background: #3b82f6;
+            border-radius: 20px;
+        }
+
+        .route-line::before {
+            content: "";
+            position: absolute;
+            left: -2px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 18px solid #3b82f6;
+        }
+
+        .boy {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 25px;
+        }
+
+        .total {
+            font-size: 28px;
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        iframe {
+            border: none;
+            border-radius: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <button class="nav-btn" onclick="history.back()">
+            ← Back
+        </button>
+        <h2>🧾 Order Details</h2>
+        <button class="nav-btn" onclick="window.location.href='home.html'">
+            🏠
+        </button>
+
+    </div>
+
+    <div class="container">
+
+        <div id="orderBox"></div>
+
+    </div>
+
+    <script>
+
+        async function loadOrderDetails() {
+
+            const params = new URLSearchParams(window.location.search);
+            const orderId = params.get("order_id");
+
+            // Order
+            const orderRes = await fetch(`http://127.0.0.1:8000/orders/${orderId}`);
+            const order = await orderRes.json();
+
+            // Items
+            const itemRes = await fetch(`http://127.0.0.1:8000/orders/${orderId}/items`);
+            const items = await itemRes.json();
+
+            // Address
+            const addressRes = await fetch(`http://127.0.0.1:8000/address/${order.address_id}`);
+            const address = await addressRes.json();
+
+            // Items HTML
+            let itemsHtml = "";
+
+            items.forEach(item => {
+                itemsHtml += `
+                    <div class="food-item">
+                        <span>${item.food_name}</span>
+                        <span>× ${item.quantity}</span>
+                    </div>
+                `;
+            });
+
+            // Tracking
+            let trackingText = "";
+
+            if (order.status === "Pending") trackingText = "⏳ Order Received";
+            else if (order.status === "Confirmed") trackingText = "✅ Order Confirmed";
+            else if (order.status === "Preparing") trackingText = "👨‍🍳 Food is being prepared";
+            else if (order.status === "Out For Delivery") trackingText = "🛵 Delivery Partner is on the way";
+            else if (order.status === "Delivered") trackingText = "🎉 Order Delivered";
+
+            // Date
+            const d = new Date(order.created_at);
+            const date = d.toLocaleDateString("en-IN");
+            const time = d.toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+            // Map URL
+            const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
+                `${address.area}, ${address.city}, ${address.pincode}`
+            )}&output=embed`;
+
+            // UI Render
+            document.getElementById("orderBox").innerHTML = `
+
+                <div class="card">
+                    <h2>📦 Order Information</h2>
+                    <div class="info"><strong>Order ID:</strong> #${order.id}</div>
+                    <div class="info"><strong>Payment:</strong> ${order.payment_status}</div>
+                    <div class="info"><strong>Status:</strong> ${order.status}</div>
+                    <div class="info"><strong>Date:</strong> ${date}</div>
+                    <div class="info"><strong>Time:</strong> ${time}</div>
+                </div>
+
+                <div class="card">
+                    <h2>🍽 Ordered Items</h2>
+                    ${itemsHtml}
+                </div>
+
+                <div class="card">
+                    <h2>💰 Total Amount</h2>
+                    <div class="total">₹${order.total_amount}</div>
+                </div>
+
+                <div class="card">
+                    <h2>🏠 Delivery Address</h2>
+                    <div class="info">${address.area}</div>
+                    <div class="info">${address.city}</div>
+                    <div class="info">${address.pincode}</div>
+                </div>
+
+                <div class="card">
+                    <h2>🛵 Delivery Tracking</h2>
+                    <div class="tracking">${trackingText}</div>
+                </div>
+
+                <div class="card">
+                    <h2>🚚 Delivery Route</h2>
+                    <div class="route-card">
+                        <div class="point">
+                            <div class="icon">🏠</div>
+                            <p>Home</p>
+                        </div>
+
+                        <div class="route-line">
+                            <div class="boy">🛵</div>
+                        </div>
+
+                        <div class="point">
+                            <div class="icon">🏪</div>
+                            <p>Restaurant</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>📍 Delivery Location</h2>
+                    <iframe
+                        width="100%"
+                        height="350"
+                        src="${mapUrl}">
+                    </iframe>
+                </div>
+
+                ${order.status === "Out For Delivery" ? `
+                <div class="card">
+                    <h2>🚚 Delivery Partner</h2>
+                    <div class="info">👤 Name: ABCD XYZ</div>
+                    <div class="info">📞 Mobile: <a href="tel:123456789">123456789</a></div>
+                    <div class="info">🏍️ Bike No: MH12 AB 1234</div>
+                </div>
+                ` : ""}
+
+            `;
+        }
+
+        loadOrderDetails();
+
+    </script>
+
+</body>
+
+</html>

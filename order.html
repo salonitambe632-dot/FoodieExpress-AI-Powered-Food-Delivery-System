@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                linear-gradient(rgba(0, 0, 0, .78), rgba(0, 0, 0, .78)),
+                url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        /* Container */
+        .container {
+            width: 94%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 30px 0;
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #fbbf24;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: red;
+        }
+
+        /* Grid */
+        #orders {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        /* Card */
+        .order-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+            transition: all .3s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Header */
+        .order-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        /* Date & Time */
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #d1d5db;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        /* Section title */
+        .section-title {
+            color: #fbbf24;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Food Items */
+        .food-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0px;
+            font-size: 17px;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .food-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Address */
+        .address-box {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .address-title {
+            color: #ff6b6b;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        /* Confirmed Box */
+        .confirmed-box {
+            margin-top: 15px;
+            padding: 14px;
+            background: rgba(34, 197, 94, .18);
+            border-left: 4px solid #22c55e;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Payment */
+        .payment {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #93c5fd;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .order-footer {
+            margin-top: 18px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 14px;
+        }
+
+        .order-footer small {
+            color: #d1d5db;
+            font-size: 13px;
+        }
+
+        /* Total */
+        .total {
+            color: #22c55e;
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* Status */
+        .status {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .cancel-btn:hover {
+            transform: scale(1.05);
+            background: #b91c1c;
+        }
+
+        /* Button */
+        .cancel-btn,
+        .view-btn {
+            width: 50%;
+            margin-top: 16px;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            flex: 1;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .view-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Empty */
+        .empty {
+            text-align: center;
+            grid-column: 1 / -1;
+            font-size: 20px;
+        }
+
+        /* Mobile */
+        @media(max-width: 900px) {
+            #orders {
+                grid-template-columns: 1fr;
+            }
+
+            .order-card h3 {
+                font-size: 24px;
+            }
+
+            .total {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <button class="back-btn" onclick="history.back()">
+            <i class="fa fa-arrow-left"></i> Back
+        </button>
+
+        <div style="font-size:30px;font-weight:700;">
+            🧾 My Orders
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='home.html'">
+            <i class="fa fa-home"></i>
+        </button>
+
+    </div>
+
+    <div class="container">
+        <h2>Your Order History</h2>
+        <div id="orders"></div>
+    </div>
+
+    <script>
+
+        function showMessage(msg, type = "success") {
+
+            const div = document.createElement("div");
+
+            div.innerText = msg;
+
+            div.style.position = "fixed";
+            div.style.top = "20px";
+            div.style.right = "20px";
+            div.style.padding = "12px 18px";
+            div.style.borderRadius = "10px";
+            div.style.color = "white";
+            div.style.fontWeight = "600";
+            div.style.zIndex = "9999";
+
+            if (type === "success") {
+                div.style.background = "#22c55e";
+            } else {
+                div.style.background = "#ef4444";
+            }
+
+            document.body.appendChild(div);
+
+            setTimeout(() => {
+                div.remove();
+            }, 2500);
+        }
+        async function loadOrders() {
+
+            const userId = localStorage.getItem("user_id");
+
+            const res = await fetch(`http://127.0.0.1:8000/orders/user/${userId}`);
+            const data = await res.json();
+
+            const box = document.getElementById("orders");
+            box.innerHTML = "";
+
+            for (const order of data) {
+
+                const itemRes = await fetch(`http://127.0.0.1:8000/orders/${order.id}/items`);
+                const items = await itemRes.json();
+
+                const addressRes = await fetch(`http://127.0.0.1:8000/address/${order.address_id}`);
+                const address = await addressRes.json();
+
+                let itemsHtml = "";
+
+                items.forEach(i => {
+                    itemsHtml += `
+                        <div class="food-item">
+                            <span>${i.food_name}</span>
+                            <span>× ${i.quantity}</span>
+                        </div>
+                    `;
+                });
+
+                let status = order.status;
+
+                let color = "#6b7280";
+                if (status === "Pending") color = "#f59e0b";
+                else if (status === "Confirmed") color = "#3b82f6";
+                else if (status === "Preparing") color = "#a855f7";
+                else if (status === "Delivered") color = "#22c55e";
+
+                let confirmedBox = "";
+
+                if (status === "Confirmed") {
+                    confirmedBox = `
+                        <div class="confirmed-box">
+                            ✅ Your order is confirmed <br>
+                            🍽 Restaurant is preparing your food
+                        </div>
+                    `;
+                }
+
+                const d = new Date(order.created_at);
+                const date = d.toLocaleDateString("en-IN");
+                const time = d.toLocaleTimeString("en-IN", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+                box.innerHTML += `
+                    <div class="order-card">
+
+                        <h3>🧾 Order #${order.id}</h3>
+
+                        <div class="meta">
+                            <span>📅 ${date}</span>
+                            <span>🕒 ${time}</span>
+                        </div>
+
+                        <div class="section-title">🍽 Items</div>
+                        ${itemsHtml}
+
+                        <div class="address-box">
+                            <div class="address-title">📍 Delivery Address</div>
+                            <div>${address.area}, ${address.city} - ${address.pincode}</div>
+                        </div>
+
+                        ${confirmedBox}
+
+                        <div class="payment">
+                            💳 Payment Status: ${order.payment_status || "Paid"}
+                        </div>
+
+                        <div class="order-footer">
+                            <div>
+                                <small>Total</small>
+                                <div class="total">₹${order.total_amount}</div>
+                            </div>
+
+                            <div>
+                                <small>Status</small><br>
+                                <span class="status" style="background:${color}">
+                                    ${status}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="order-actions">
+                            <button class="view-btn" onclick="viewOrder(${order.id})">
+                                👁 View Details
+                            </button>
+                            ${(status === "Pending" || status === "Confirmed") ? `
+                                <button class="cancel-btn" onclick="cancelOrder(${order.id})">
+                                    ❌ Cancel Order
+                                </button>
+                            ` : ""}
+
+                        </div>
+                    `;
+            }
+        }
+
+        function viewOrder(id) {
+            window.location.href = `order_details.html?order_id=${id}`;
+        }
+        async function cancelOrder(orderId) {
+
+            const confirmCancel = confirm("Are you sure you want to cancel this order?");
+
+            if (!confirmCancel) return;
+
+            const res = await fetch(
+                `http://127.0.0.1:8000/orders/${orderId}/status?status=Cancelled`,
+                {
+                    method: "PUT"
+                }
+            );
+
+            if (res.ok) {
+                showMessage("Order Cancelled Successfully", "success");
+                loadOrders();
+            } else {
+                const err = await res.text();
+                console.log(err);
+                showMessage("Failed to cancel order", "error");
+            }
+        }
+
+        loadOrders();
+    </script>
+
+</body>
+
+</html>

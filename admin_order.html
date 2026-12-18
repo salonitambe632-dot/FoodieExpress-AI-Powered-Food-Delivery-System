@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Orders Admin Panel</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 15px;
+            border-radius: 10px;
+            height: 85vh;
+            overflow: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 6px 10px;
+            margin: 3px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .view {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .del {
+            background: #ef4444;
+            color: white;
+        }
+
+        .upd {
+            background: #22c55e;
+            color: white;
+        }
+
+        .item {
+            background: #2a2a2a;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>📦 Orders Admin Panel</h2>
+
+    <div class="container">
+
+        <!-- ORDERS LIST -->
+        <div class="box">
+            <h3>All Orders</h3>
+            <div id="orders"></div>
+        </div>
+
+        <!-- ORDER DETAILS -->
+        <div class="box">
+            <h3>Order Items</h3>
+
+            <input id="oid" placeholder="Enter Order ID">
+            <button class="view" onclick="loadItems()">View Items</button>
+
+            <div id="items"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "http://127.0.0.1:8000";
+
+        /* ================= LOAD ORDERS ================= */
+        async function loadOrders() {
+
+            let res = await fetch(API + "/orders");
+            let data = await res.json();
+
+            document.getElementById("orders").innerHTML =
+                data.map(o => `
+        <div class="item">
+            <b>Order #${o.id}</b><br>
+            💰 ₹${o.total_amount}<br>
+            📌 ${o.status}<br>
+
+            <button class="upd" onclick="updateStatus(${o.id},'Confirmed')">Confirm</button>
+            <button class="upd" onclick="updateStatus(${o.id},'Preparing')">Prep</button>
+            <button class="upd" onclick="updateStatus(${o.id},'Out For Delivery')">Out</button>
+            <button class="upd" onclick="updateStatus(${o.id},'Delivered')">Deliver</button>
+
+            <button class="del" onclick="deleteOrder(${o.id})">Delete</button>
+        </div>
+    `).join("");
+        }
+
+        /* ================= UPDATE STATUS ================= */
+        async function updateStatus(id, status) {
+
+            await fetch(API + `/orders/${id}/status?status=${status}`, {
+                method: "PUT"
+            });
+
+            loadOrders();
+        }
+
+        /* ================= DELETE ORDER ================= */
+        async function deleteOrder(id) {
+
+            await fetch(API + "/orders/" + id, {
+                method: "DELETE"
+            });
+
+            loadOrders();
+        }
+
+        /* ================= LOAD ORDER ITEMS ================= */
+        async function loadItems() {
+
+            let id = document.getElementById("oid").value;
+
+            let res = await fetch(API + "/orders/" + id + "/items");
+            let data = await res.json();
+
+            document.getElementById("items").innerHTML =
+                data.map(i => `
+        <div class="item">
+            🍔 ${i.food_name}<br>
+            Qty: ${i.quantity}<br>
+            ₹${i.price}
+        </div>
+    `).join("");
+        }
+
+        /* INIT */
+        loadOrders();
+
+    </script>
+
+</body>
+
+</html>

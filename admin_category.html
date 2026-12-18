@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Food Admin Panel</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 15px;
+            border-radius: 10px;
+            height: 85vh;
+            overflow: auto;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            margin: 3px;
+        }
+
+        .search {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .filter {
+            background: #22c55e;
+            color: white;
+        }
+
+        .card {
+            background: #2a2a2a;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🍔 Food Admin (Search + Filter)</h2>
+
+    <div class="container">
+
+        <!-- SEARCH -->
+        <div class="box">
+            <h3>Search Food</h3>
+
+            <input id="searchName" placeholder="Food name search">
+            <button class="search" onclick="searchFood()">Search</button>
+
+            <div id="searchResult"></div>
+        </div>
+
+        <!-- PRICE FILTER -->
+        <div class="box">
+            <h3>Filter by Price</h3>
+
+            <input id="maxPrice" placeholder="Max Price">
+            <button class="filter" onclick="filterPrice()">Filter</button>
+
+            <div id="priceResult"></div>
+        </div>
+
+        <!-- CATEGORY FILTER -->
+        <div class="box">
+            <h3>Filter by Category</h3>
+
+            <input id="category" placeholder="Category (veg/non-veg)">
+            <button class="filter" onclick="filterCategory()">Filter</button>
+
+            <div id="catResult"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "http://127.0.0.1:8000";
+
+        /* ================= SEARCH ================= */
+        async function searchFood() {
+
+            let name = document.getElementById("searchName").value;
+
+            let res = await fetch(`${API}/food/search/${name}`);
+            let data = await res.json();
+
+            show(data, "searchResult");
+        }
+
+        /* ================= PRICE FILTER ================= */
+        async function filterPrice() {
+
+            let price = document.getElementById("maxPrice").value;
+
+            let res = await fetch(`${API}/food/filter/price/${price}`);
+            let data = await res.json();
+
+            show(data, "priceResult");
+        }
+
+        /* ================= CATEGORY FILTER ================= */
+        async function filterCategory() {
+
+            let cat = document.getElementById("category").value;
+
+            let res = await fetch(`${API}/food/filter/category/${cat}`);
+            let data = await res.json();
+
+            show(data, "catResult");
+        }
+
+        /* ================= COMMON UI ================= */
+        function show(data, boxId) {
+
+            let box = document.getElementById(boxId);
+            box.innerHTML = "";
+
+            if (data.error) {
+                box.innerHTML = `<p>${data.error}</p>`;
+                return;
+            }
+
+            box.innerHTML = data.map(f => `
+        <div class="card">
+            <b>${f.name}</b><br>
+            ₹${f.price}<br>
+            ${f.category}
+        </div>
+    `).join("");
+        }
+
+    </script>
+
+</body>
+
+</html>
